@@ -1,9 +1,9 @@
 ---
-name: cawl
-description: Route a decision to the local H2O Lightning 4B decision model via llama-server's /v1/systemone endpoint. Use when an agent must decide (routing, classification, scoring, yes/no), or when the user types /cawl.
+name: basswood
+description: Route a decision to the local H2O Lightning 4B decision model via llama-server's /v1/systemone endpoint. Use when an agent must decide (routing, classification, scoring, yes/no), or when the user types /basswood.
 ---
 
-# cawl
+# basswood
 
 Decisions are made by H2O Lightning 4B, a small decision model served locally by
 llama-server. The model does not chat: it answers typed questions with
@@ -49,7 +49,7 @@ model loaded. If it is not up, start it with the preset plus the evaluated
 context size:
 
 ```sh
-llama-server --models-preset skills/cawl/preset.ini -c $(scripts/eval_context.sh)
+llama-server --models-preset skills/basswood/preset.ini -c $(scripts/eval_context.sh)
 ```
 
 Requires llama.cpp build 11773 or later; older builds cannot load these files.

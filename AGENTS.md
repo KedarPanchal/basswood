@@ -1,14 +1,14 @@
 # AGENTS.md
 
 This repo is a collection of agent skills, each a folder under `skills/` that a
-coding-agent harness can discover and invoke (e.g. `/cawl`). The first skill,
-`cawl`, routes decisions to a local H2O Lightning 4B model served by llama-server.
+coding-agent harness can discover and invoke (e.g. `/basswood`). The first skill,
+`basswood`, routes decisions to a local H2O Lightning 4B model served by llama-server.
 
 ## Structure
 
 ```
 skills/
-  cawl/
+  basswood/
     SKILL.md      The skill itself: frontmatter (name, description) + workflow.
     preset.ini    llama-server model preset (--models-preset), one section per model.
 scripts/
@@ -43,7 +43,7 @@ root (`scripts/eval_context.sh`).
   `scripts/lint-skills-structure.sh` assert the same invariants (every
   `skills/*` folder has a frontmatter'd `SKILL.md`); new skills must pass both,
   and new scripts must be executable.
-- **Model facts.** The cawl decisions ride `/v1/systemone` (the only decision
+- **Model facts.** The basswood decisions ride `/v1/systemone` (the only decision
   endpoint); question types are `choice` / `noul` / `score`; the GGUFs need
   llama.cpp build 11773+; `Q4_K_M` is the laptop-sized default tag.
 - **Commits.** Append `Co-Authored-By: opencode <noreply@opencode.ai>` after a

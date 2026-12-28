@@ -41,8 +41,8 @@ for dir in "$ROOT"/skills/*/; do
     check_frontmatter "$dir/SKILL.md"
 done
 
-# The cawl skill needs its preset.
-check "$ROOT/skills/cawl/preset.ini"
+# The basswood skill needs its preset.
+check "$ROOT/skills/basswood/preset.ini"
 
 # The skill's helper scripts must exist and be executable.
 for script in ensure_llama.sh eval_context.sh; do
