@@ -44,6 +44,15 @@ done
 # The cawl skill needs its preset.
 check "$ROOT/skills/cawl/preset.ini"
 
+# The skill's helper scripts must exist and be executable.
+for script in ensure_llama.sh eval_context.sh; do
+    check "$ROOT/scripts/$script"
+    if [ -f "$ROOT/scripts/$script" ] && [ ! -x "$ROOT/scripts/$script" ]; then
+        echo "FAIL: scripts/$script is not executable"
+        FAIL=1
+    fi
+done
+
 if [ "$FAIL" -eq 0 ]; then
     echo "PASS: skills structure is valid"
 else
