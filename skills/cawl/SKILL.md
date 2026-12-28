@@ -67,18 +67,25 @@ Every question is typed. Pick a type per question:
 | `noul` | yes/no | `criteria` empty |
 | `score` | ordered levels | `criteria` is an array, low → high |
 
-`state` carries the facts the decision runs on. One request can ask several
+`state` carries what the agent knows about its work in progress; `questions` are
+the calls it has to make about its own task. One request can ask several
 questions; each answer comes back with probabilities and a confidence.
 
 ```json
 {
-  "state": {"report": "Tests fail only on CI, not locally.", "plan": "pro"},
+  "state": {
+    "task":  "Add exponential backoff to the billing client",
+    "diff":  "src/billing/client.ts: retry loop, 3 files touched",
+    "tests": "billing unit tests green; one unrelated e2e flaked"
+  },
   "questions": {
-    "route":   {"type": "choice", "instructions": "Which team handles this?",
-                "criteria": {"billing": "payments", "infra": "builds and CI", "docs": "guides"}},
-    "urgent":  {"type": "noul",   "instructions": "Is this urgent?"},
-    "severity":{"type": "score",  "instructions": "How severe?",
-                "criteria": ["minor", "annoying", "blocking"]}
+    "next": {"type": "choice", "instructions": "What should the agent do next?",
+             "criteria": {"commit": "work is complete and tested",
+                          "test": "run the flaky suite again first",
+                          "ask": "scope or design is unclear"}},
+    "done": {"type": "noul",   "instructions": "Is the task complete?"},
+    "risk": {"type": "score",  "instructions": "How risky is this change to ship?",
+             "criteria": ["local edit", "shared code", "user-facing API"]}
   }
 }
 ```
